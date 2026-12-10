@@ -1,0 +1,482 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#142747">
+<title>کارگاه خلاقیت اندیشا</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap');
+
+:root{
+ --navy:#142747;--blue:#2456a6;--gold:#d8b66a;
+ --bg:#f3f5fa;--card:#fff;--text:#202b3c;
+ --muted:#69778b;--line:#e4e9f1;--green:#21845b;
+}
+*{box-sizing:border-box}
+body{
+ margin:0;background:var(--bg);color:var(--text);
+ font-family:Vazirmatn,Tahoma,sans-serif;
+}
+header{
+ background:linear-gradient(130deg,#142747,#244d85);
+ color:white;padding:25px 18px 34px;
+ border-radius:0 0 25px 25px;
+}
+.wrap{max-width:850px;margin:auto;padding:0 15px}
+.brand{font-size:13px;color:#e5d6ad}
+h1{font-size:25px;margin:12px 0 7px}
+header p{font-size:13px;color:#e1e9f5;margin:0}
+main{margin-top:-17px;padding-bottom:35px}
+.card{
+ background:var(--card);border:1px solid var(--line);
+ border-radius:17px;padding:19px;margin-bottom:15px;
+ box-shadow:0 5px 18px #172b4910;
+}
+h2{font-size:17px;margin:0 0 16px;color:var(--navy)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+.field{margin-bottom:13px}
+label{display:block;font-size:13px;font-weight:700;margin-bottom:7px}
+input,select,textarea{
+ width:100%;border:1px solid #dce3ed;border-radius:10px;
+ padding:12px;font:inherit;font-size:13px;background:#fff;color:var(--text);
+ outline:none;
+}
+input:focus,select:focus,textarea:focus{border-color:var(--blue)}
+textarea{min-height:75px;resize:vertical}
+button{
+ border:0;border-radius:11px;padding:12px 16px;
+ font:inherit;font-size:13px;font-weight:700;cursor:pointer;
+}
+.primary{background:var(--blue);color:white;width:100%}
+.secondary{background:#edf2fa;color:var(--navy)}
+.gold{background:#f5eddb;color:#765a20}
+.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:15px}
+.actions button{flex:1}
+.result{display:none}
+.result h2{margin-bottom:8px}
+.result h3{font-size:14px;color:var(--blue);margin:18px 0 7px}
+.result p,.result li{font-size:13px;line-height:2}
+.result ul,.result ol{padding-right:21px}
+.tag{
+ display:inline-block;background:#edf2fa;color:#31558b;
+ padding:5px 10px;border-radius:20px;font-size:11px;margin:3px;
+}
+footer{text-align:center;color:var(--muted);font-size:11px;padding:18px}
+.notice{font-size:12px;color:var(--muted);line-height:1.9}
+@media(max-width:540px){
+ .grid{grid-template-columns:1fr}
+ h1{font-size:22px}
+ .card{padding:15px}
+}
+@media print{
+ body{background:white}
+ header{background:#142747!important;print-color-adjust:exact}
+ .form-card,.actions,footer{display:none!important}
+ main{margin:0}
+ .card{box-shadow:none;border:0}
+ .result{display:block!important}
+}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="wrap">
+  <div class="brand">اندیشا | فناوری در خدمت آموزش</div>
+  <h1>کارگاه فعالیت‌های خلاقانه</h1>
+  <p>از هدف آموزشی تا تجربهٔ یادگیری</p>
+ </div>
+</header>
+
+<main class="wrap">
+
+<section class="card form-card">
+ <h2>طراحی فعالیت آموزشی</h2>
+
+ <div class="grid">
+  <div class="field">
+   <label for="grade">پایه تحصیلی</label>
+   <select id="grade">
+    <option value="اول">اول</option>
+    <option value="دوم">دوم</option>
+    <option value="سوم">سوم</option>
+    <option value="چهارم">چهارم</option>
+    <option value="پنجم">پنجم</option>
+    <option value="ششم" selected>ششم</option>
+   </select>
+  </div>
+
+  <div class="field">
+   <label for="subject">درس</label>
+   <select id="subject">
+    <option>ریاضی</option>
+    <option>علوم</option>
+    <option>فارسی</option>
+    <option>مطالعات اجتماعی</option>
+    <option>هدیه‌های آسمان</option>
+    <option>هنر</option>
+   </select>
+  </div>
+
+  <div class="field">
+   <label for="duration">مدت فعالیت</label>
+   <select id="duration">
+    <option value="۱۵">۱۵ دقیقه</option>
+    <option value="۳۰" selected>۳۰ دقیقه</option>
+    <option value="۴۵">۴۵ دقیقه</option>
+    <option value="۶۰">۶۰ دقیقه</option>
+   </select>
+  </div>
+
+  <div class="field">
+   <label for="method">نوع فعالیت</label>
+   <select id="method">
+    <option value="بازی آموزشی">بازی آموزشی</option>
+    <option value="فعالیت گروهی">فعالیت گروهی</option>
+    <option value="پروژه و ساخت">پروژه و ساخت</option>
+    <option value="کاوش و کشف">کاوش و کشف</option>
+    <option value="نمایش و ایفای نقش">نمایش و ایفای نقش</option>
+   </select>
+  </div>
+ </div>
+
+ <div class="field">
+  <label for="topic">موضوع درس</label>
+  <input id="topic" placeholder="مثلاً چندضلعی‌ها">
+ </div>
+
+ <div class="field">
+  <label for="goal">هدف یادگیری</label>
+  <textarea id="goal" placeholder="دانش‌آموز در پایان فعالیت چه چیزی را یاد می‌گیرد؟"></textarea>
+ </div>
+
+ <div class="field">
+  <label for="resources">امکانات و وسایل در دسترس</label>
+  <input id="resources" placeholder="مثلاً کاغذ، مداد رنگی، قیچی">
+ </div>
+
+ <button class="primary" onclick="generateActivity()">
+  طراحی فعالیت خلاقانه
+ </button>
+ <p class="notice">
+  این نسخه از بانک فعالیت‌های آماده و الگوهای آموزشی استفاده می‌کند.
+  برای تولید هوشمند اختصاصی، اتصال امن هوش مصنوعی در مرحلهٔ بعد اضافه خواهد شد.
+ </p>
+</section>
+
+<section class="card result" id="result">
+ <div>
+  <span class="tag" id="tagGrade"></span>
+  <span class="tag" id="tagSubject"></span>
+  <span class="tag" id="tagDuration"></span>
+ </div>
+ <h2 id="activityTitle"></h2>
+ <p id="activityIntro"></p>
+
+ <h3>🎯 هدف فعالیت</h3>
+ <p id="outGoal"></p>
+
+ <h3>🧰 وسایل موردنیاز</h3>
+ <p id="outResources"></p>
+
+ <h3>🪄 مراحل اجرا</h3>
+ <ol id="steps"></ol>
+
+ <h3>👩‍🏫 نقش معلم</h3>
+ <p id="teacherRole"></p>
+
+ <h3>👥 نقش دانش‌آموزان</h3>
+ <p id="studentRole"></p>
+
+ <h3>💡 پرسش‌های هدایتگر</h3>
+ <ul id="questions"></ul>
+
+ <h3>📊 ارزشیابی یادگیری</h3>
+ <ul id="assessment"></ul>
+
+ <h3>🌱 ساده‌سازی و توسعه</h3>
+ <p id="extension"></p>
+
+ <div class="actions">
+  <button class="secondary" onclick="copyActivity()">کپی فعالیت</button>
+  <button class="gold" onclick="window.print()">چاپ فعالیت</button>
+  <button class="secondary" onclick="saveActivity()">ذخیره</button>
+ </div>
+ <p id="saveMessage" class="notice"></p>
+</section>
+
+<section class="card">
+ <h2>فعالیت‌های ذخیره‌شده</h2>
+ <div id="savedList" class="notice">هنوز فعالیتی ذخیره نشده است.</div>
+</section>
+
+</main>
+
+<footer>
+ اندیشه‌نگار اندیشا | دستیار طراحی درس
+ <br>طراحی و توسعه: زهرا صفری‌پور
+</footer>
+
+<script>
+const $ = id => document.getElementById(id);
+
+let currentActivity = null;
+
+const banks = {
+ "چندضلعی‌ها":{
+  title:"شهر هندسی من",
+  intro:"دانش‌آموزان با استفاده از شکل‌های هندسی، نقشهٔ یک شهر خیالی را طراحی می‌کنند و ویژگی چندضلعی‌ها را کشف می‌کنند.",
+  steps:[
+   "معلم نمونه‌هایی از چندضلعی‌ها را در محیط اطراف معرفی می‌کند.",
+   "دانش‌آموزان به گروه‌های کوچک تقسیم می‌شوند.",
+   "هر گروه با کاغذ و وسایل موجود، ساختمان‌ها و مسیرهای شهر را طراحی می‌کند.",
+   "گروه‌ها شکل‌های استفاده‌شده را بر اساس تعداد ضلع دسته‌بندی می‌کنند.",
+   "هر گروه طرح خود را معرفی و دربارهٔ ویژگی شکل‌ها توضیح می‌دهد."
+  ],
+  questions:[
+   "کدام شکل‌ها چندضلعی هستند؟",
+   "تفاوت یک چهارضلعی با پنج‌ضلعی چیست؟",
+   "چگونه می‌توانیم تعداد ضلع‌های یک شکل را تشخیص دهیم؟"
+  ],
+  assessment:[
+   "تشخیص درست چندضلعی‌ها",
+   "شمارش دقیق ضلع‌ها و رأس‌ها",
+   "توانایی توضیح ویژگی شکل‌ها",
+   "مشارکت در فعالیت گروهی"
+  ],
+  extension:"برای ساده‌سازی، از شکل‌های آماده استفاده کنید. برای توسعه، از دانش‌آموزان بخواهید نقشه‌ای با چندضلعی‌های متنوع طراحی و ویژگی آن‌ها را ثبت کنند."
+ },
+ "تقریب":{
+  title:"فروشگاه تخمین‌زن‌ها",
+  intro:"دانش‌آموزان در نقش خریدار و فروشنده، مقدارها و قیمت‌ها را تخمین می‌زنند و پاسخ خود را بررسی می‌کنند.",
+  steps:[
+   "چند کارت قیمت یا عدد روی میز قرار دهید.",
+   "دانش‌آموزان عددها را به نزدیک‌ترین دهگان یا صدگان تقریب بزنند.",
+   "در گروه‌ها پاسخ‌ها را با یکدیگر مقایسه کنند.",
+   "هر گروه روش تقریب خود را توضیح دهد.",
+   "پاسخ تقریبی با مقدار اصلی مقایسه شود."
+  ],
+  questions:[
+   "رقم یکان چه نقشی در تقریب دارد؟",
+   "چرا پاسخ تقریبی با پاسخ دقیق تفاوت دارد؟",
+   "در چه موقعیت‌هایی تقریب مفید است؟"
+  ],
+  assessment:[
+   "انتخاب مرتبهٔ مناسب تقریب",
+   "تقریب درست عددها",
+   "توضیح دلیل انتخاب پاسخ"
+  ],
+  extension:"برای ساده‌سازی از عددهای کوچک‌تر استفاده کنید. برای توسعه، مسئله‌های چندمرحله‌ای با تقریب طراحی کنید."
+ },
+ "کسر":{
+  title:"آشپزخانهٔ کسرها",
+  intro:"دانش‌آموزان با مدل‌های تصویری و تقسیم شکل‌ها، مفهوم کسر را تجربه می‌کنند.",
+  steps:[
+   "یک شکل ساده روی کاغذ رسم کنید.",
+   "آن را به قسمت‌های مساوی تقسیم کنید.",
+   "بخش‌های مشخصی را رنگ‌آمیزی کنید.",
+   "کسر مربوط به قسمت رنگی را بنویسید.",
+   "نمایش‌های مختلف یک کسر را مقایسه کنید."
+  ],
+  questions:[
+   "مخرج کسر چه چیزی را نشان می‌دهد؟",
+   "صورت کسر چه چیزی را نشان می‌دهد؟",
+   "چرا قسمت‌ها باید مساوی باشند؟"
+  ],
+  assessment:[
+   "تشخیص صورت و مخرج",
+   "نمایش درست کسر",
+   "توضیح مفهوم قسمت‌های مساوی"
+  ],
+  extension:"برای ساده‌سازی از شکل‌های دو یا چهار قسمتی استفاده کنید. برای توسعه، کسرهای مساوی را با مدل تصویری کشف کنید."
+ }
+};
+
+function generateActivity(){
+ const grade=$("grade").value;
+ const subject=$("subject").value;
+ const topic=$("topic").value.trim();
+ const goal=$("goal").value.trim();
+ const resources=$("resources").value.trim();
+ const duration=$("duration").value;
+ const method=$("method").value;
+
+ if(!topic){
+  alert("لطفاً موضوع درس را وارد کنید.");
+  $("topic").focus();
+  return;
+ }
+
+ let data=null;
+ const key=topic.replace(/\s/g,"");
+
+ if(banks[key]) data=banks[key];
+
+ if(!data){
+  data={
+   title:"چالش کشف و یادگیری",
+   intro:"دانش‌آموزان با مشاهده، گفت‌وگو و انجام یک فعالیت عملی، موضوع درس را کشف می‌کنند.",
+   steps:[
+    "معلم یک پرسش یا موقعیت واقعی مرتبط با موضوع مطرح می‌کند.",
+    "دانش‌آموزان دانسته‌های قبلی خود را بیان می‌کنند.",
+    "گروه‌ها با امکانات موجود یک راه‌حل یا نمونه طراحی می‌کنند.",
+    "هر گروه نتیجهٔ کار خود را ارائه می‌دهد.",
+    "کلاس دربارهٔ راه‌حل‌ها گفت‌وگو و جمع‌بندی می‌کند."
+   ],
+   questions:[
+    "از این موضوع چه می‌دانیم؟",
+    "چگونه می‌توانیم پاسخ خود را بررسی کنیم؟",
+    "آیا راه دیگری هم برای حل مسئله وجود دارد؟"
+   ],
+   assessment:[
+    "میزان مشارکت دانش‌آموز",
+    "درستی توضیح و نتیجه‌گیری",
+    "توانایی ارتباط دادن آموخته با زندگی"
+   ],
+   extension:"برای ساده‌سازی از نمونه‌های ملموس استفاده کنید. برای توسعه، یک مسئلهٔ تازه و مرتبط با زندگی روزمره مطرح کنید."
+  };
+ }
+
+ const activity={
+  grade,subject,topic,goal:goal||"درک بهتر موضوع و توانایی به‌کارگیری آموخته‌ها",
+  resources:resources||"وسایل ساده و در دسترس کلاس",
+  duration,method,data
+ };
+
+ currentActivity=activity;
+
+ $("tagGrade").textContent="پایه "+grade;
+ $("tagSubject").textContent=subject;
+ $("tagDuration").textContent=duration+" دقیقه";
+ $("activityTitle").textContent=data.title;
+ $("activityIntro").textContent=data.intro;
+ $("outGoal").textContent=activity.goal;
+ $("outResources").textContent=activity.resources;
+
+ $("steps").innerHTML="";
+ data.steps.forEach(x=>{
+  const li=document.createElement("li");
+  li.textContent=x;
+  $("steps").appendChild(li);
+ });
+
+ $("questions").innerHTML="";
+ data.questions.forEach(x=>{
+  const li=document.createElement("li");
+  li.textContent=x;
+  $("questions").appendChild(li);
+ });
+
+ $("assessment").innerHTML="";
+ data.assessment.forEach(x=>{
+  const li=document.createElement("li");
+  li.textContent=x;
+  $("assessment").appendChild(li);
+ });
+
+ $("teacherRole").textContent=
+  "هدایت یادگیری، طرح پرسش‌های مناسب، فراهم‌کردن فرصت مشارکت و جمع‌بندی آموخته‌ها.";
+
+ $("studentRole").textContent=
+  "مشاهده، گفت‌وگو، همکاری، ساخت یا حل مسئله و ارائهٔ نتیجه.";
+
+ $("extension").textContent=data.extension;
+
+ $("result").style.display="block";
+ $("saveMessage").textContent="";
+ $("result").scrollIntoView({behavior:"smooth"});
+}
+
+function activityText(a){
+ return [
+  "کارگاه فعالیت‌های خلاقانه اندیشا",
+  a.data.title,
+  "پایه: "+a.grade,
+  "درس: "+a.subject,
+  "موضوع: "+a.topic,
+  "مدت: "+a.duration+" دقیقه",
+  "نوع فعالیت: "+a.method,
+  "هدف: "+a.goal,
+  "وسایل: "+a.resources,
+  "مراحل اجرا:",
+  ...a.data.steps.map((x,i)=>(i+1)+". "+x),
+  "نقش معلم: هدایت، پرسشگری و جمع‌بندی.",
+  "نقش دانش‌آموز: مشاهده، همکاری و ارائهٔ نتیجه.",
+  "پرسش‌ها:",
+  ...a.data.questions.map(x=>"• "+x),
+  "ارزشیابی:",
+  ...a.data.assessment.map(x=>"• "+x),
+  "توسعه: "+a.data.extension,
+  "اندیشه‌نگار اندیشا | طراحی: زهرا صفری‌پور"
+ ].join("\n");
+}
+
+function copyActivity(){
+ if(!currentActivity)return;
+ const text=activityText(currentActivity);
+ if(navigator.clipboard && window.isSecureContext){
+  navigator.clipboard.writeText(text).then(()=>{
+   $("saveMessage").textContent="فعالیت کپی شد.";
+  }).catch(()=>fallbackCopy(text));
+ }else fallbackCopy(text);
+}
+
+function fallbackCopy(text){
+ const t=document.createElement("textarea");
+ t.value=text;
+ document.body.appendChild(t);
+ t.select();
+ try{
+  document.execCommand("copy");
+  $("saveMessage").textContent="فعالیت کپی شد.";
+ }catch(e){
+  $("saveMessage").textContent="کپی خودکار ممکن نیست؛ متن را انتخاب کنید.";
+ }
+ t.remove();
+}
+
+function saveActivity(){
+ if(!currentActivity)return;
+ const saved=JSON.parse(localStorage.getItem("andisha_workshop")||"[]");
+ saved.unshift({
+  ...currentActivity,
+  savedAt:new Date().toLocaleDateString("fa-IR")
+ });
+ localStorage.setItem("andisha_workshop",JSON.stringify(saved.slice(0,30)));
+ $("saveMessage").textContent="فعالیت در این دستگاه ذخیره شد.";
+ renderSaved();
+}
+
+function renderSaved(){
+ const saved=JSON.parse(localStorage.getItem("andisha_workshop")||"[]");
+ const box=$("savedList");
+ box.innerHTML="";
+ if(!saved.length){
+  box.textContent="هنوز فعالیتی ذخیره نشده است.";
+  return;
+ }
+ saved.forEach((a,i)=>{
+  const div=document.createElement("div");
+  div.style.cssText="padding:10px 0;border-bottom:1px solid #e4e9f1";
+  const title=document.createElement("strong");
+  title.textContent=a.data.title+" | "+a.topic;
+  const small=document.createElement("div");
+  small.textContent="پایه "+a.grade+" · "+a.subject+" · "+a.savedAt;
+  small.style.color="#69778b";
+  small.style.fontSize="11px";
+  const btn=document.createElement("button");
+  btn.className="secondary";
+  btn.textContent="کپی";
+  btn.style.marginTop="7px";
+  btn.onclick=()=>fallbackCopy(activityText(a));
+  div.append(title,small,btn);
+  box.appendChild(div);
+ });
+}
+
+renderSaved();
+</script>
+</body>
+</html>
