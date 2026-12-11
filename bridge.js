@@ -4,6 +4,7 @@
 
   const KEY = "andisha_pending_activity";
 
+  // ساخت دکمه
   function makeButton(text, className) {
     const button = document.createElement("button");
     button.type = "button";
@@ -17,7 +18,38 @@
     return location.pathname.endsWith("/workshop.html");
   }
 
-  // افزودن دکمه به کارگاه خلاقیت
+  // دکمه ورود به کارگاه در صفحه اصلی
+  function addWorkshopButton() {
+    if (document.getElementById("andishaWorkshopButton")) return;
+
+    const link = document.createElement("a");
+    link.id = "andishaWorkshopButton";
+    link.href = "./workshop.html";
+    link.textContent = "🎨 ورود به کارگاه خلاقیت";
+
+    link.style.cssText = [
+      "position:fixed",
+      "top:85px",
+      "right:12px",
+      "z-index:999998",
+      "background:#173b68",
+      "color:#fff",
+      "padding:13px 18px",
+      "border:2px solid #d5a94c",
+      "border-radius:14px",
+      "font-family:Tahoma,sans-serif",
+      "font-size:14px",
+      "font-weight:bold",
+      "text-decoration:none",
+      "box-shadow:0 4px 14px #0003",
+      "direction:rtl",
+      "text-align:center"
+    ].join(";");
+
+    document.body.appendChild(link);
+  }
+
+  // افزودن دکمه انتقال فعالیت در کارگاه
   function initWorkshop() {
     const result = document.getElementById("result");
     const output = document.getElementById("output");
@@ -67,8 +99,8 @@
     actions.appendChild(button);
   }
 
-  // نمایش فعالیت در صفحه اصلی
-  function initMainPage() {
+  // نمایش فعالیت ذخیره‌شده در صفحه اصلی
+  function initTransferPanel() {
     let saved;
 
     try {
@@ -107,19 +139,13 @@
     ].join(";");
 
     const title = document.createElement("strong");
-
-    title.textContent =
-      "🌱 فعالیت آماده افزودن به طرح درس";
+    title.textContent = "🌱 فعالیت آماده افزودن به طرح درس";
 
     const description = document.createElement("p");
-
     description.textContent =
       "فعالیت طراحی‌شده در کارگاه خلاقیت دریافت شد. برای انتقال آن به طرح درس، متن را کپی کن.";
 
-    const copy = makeButton(
-      "📋 کپی فعالیت",
-      "primary"
-    );
+    const copy = makeButton("📋 کپی فعالیت", "primary");
 
     copy.style.background = "#173b68";
     copy.style.color = "#fff";
@@ -174,12 +200,13 @@
     document.body.appendChild(panel);
   }
 
-  // اجرای متناسب با صفحه
+  // اجرای برنامه
   function start() {
     if (isWorkshopPage()) {
       initWorkshop();
     } else {
-      initMainPage();
+      addWorkshopButton();
+      initTransferPanel();
     }
   }
 
