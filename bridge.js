@@ -13,12 +13,25 @@
   }
 
   function initWorkshop() {
-    const actions = document.querySelector("#result .actions");
+    const result = document.getElementById("result");
     const output = document.getElementById("output");
 
-    if (!actions || !output || document.getElementById("sendToLesson")) return;
+    if (!result || !output) return;
+    if (document.getElementById("sendToLesson")) return;
 
-    const button = makeButton("📘 افزودن به طرح درس", "primary");
+    let actions = result.querySelector(".actions");
+
+    if (!actions) {
+      actions = document.createElement("div");
+      actions.className = "actions";
+      result.appendChild(actions);
+    }
+
+    const button = makeButton(
+      "📘 افزودن به طرح درس",
+      "primary"
+    );
+
     button.id = "sendToLesson";
 
     button.addEventListener("click", function () {
@@ -55,7 +68,11 @@
 
     if (!saved || !saved.text) return;
 
+    if (document.getElementById("andishaTransferPanel")) return;
+
     const panel = document.createElement("section");
+    panel.id = "andishaTransferPanel";
+
     panel.style.cssText = [
       "position:fixed",
       "bottom:15px",
@@ -76,31 +93,26 @@
 
     const description = document.createElement("p");
     description.textContent =
-      "فعالیت طراحی‌شده از کارگاه خلاقیت دریافت شد. آن را کپی کن و در بخش مربوط به فعالیت‌های طرح درس قرار بده.";
+      "فعالیت از کارگاه خلاقیت دریافت شده است.";
 
     const copy = makeButton("کپی فعالیت");
     copy.style.background = "#173b68";
     copy.style.color = "#fff";
 
-    copy.addEventListener("click", async function () {
+    copy.addEventListener("click", function () {
+      const area = document.createElement("textarea");
+      area.value = saved.text;
+      panel.appendChild(area);
+      area.select();
+
       try {
-        await navigator.clipboard.writeText(saved.text);
-        alert("فعالیت کپی شد. حالا آن را در طرح درس جای‌گذاری کن.");
+        document.execCommand("copy");
+        alert("فعالیت کپی شد. آن را در طرح درس جای‌گذاری کن.");
       } catch (error) {
-        const area = document.createElement("textarea");
-        area.value = saved.text;
-        panel.appendChild(area);
-        area.select();
-
-        try {
-          document.execCommand("copy");
-          alert("فعالیت کپی شد.");
-        } catch (e) {
-          alert("کپی خودکار ممکن نشد؛ متن را انتخاب و کپی کن.");
-        }
-
-        area.remove();
+        alert("متن را انتخاب و کپی کن.");
       }
+
+      area.remove();
     });
 
     const close = makeButton("بستن");
@@ -119,7 +131,10 @@
   }
 
   function start() {
-    if (location.pathname.endsWith("/workshop.html")) {
+    if (
+      document.getElementById("result") &&
+      document.getElementById("output")
+    ) {
       initWorkshop();
     } else {
       initMainPage();
