@@ -8,101 +8,38 @@
 <title>کارگاه خلاقیت | اندیشه‌نگار اندیشا</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap');
-
 :root{
- --navy:#173b68;
- --blue:#245b91;
- --gold:#d5a94c;
- --bg:#f3f6fa;
- --ink:#243449;
- --muted:#718096;
- --white:#fff;
+ --navy:#173b68;--blue:#245b91;--gold:#d5a94c;
+ --bg:#f3f6fa;--ink:#243449;--muted:#718096;
 }
 *{box-sizing:border-box}
-body{
- margin:0;
- background:var(--bg);
- color:var(--ink);
- font-family:Vazirmatn,Tahoma,sans-serif;
- line-height:1.9;
-}
-header{
- background:linear-gradient(135deg,#102d50,#245b91);
- color:white;
- padding:25px 18px 35px;
- text-align:center;
- border-bottom:4px solid var(--gold);
-}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Vazirmatn,Tahoma,sans-serif;line-height:1.9}
+header{background:linear-gradient(135deg,#102d50,#245b91);color:white;padding:25px 18px 35px;text-align:center;border-bottom:4px solid var(--gold)}
 header .brand{font-size:13px;color:#e9d39d}
 header h1{font-size:25px;margin:8px 0}
 header p{font-size:13px;margin:0;color:#e3eaf3}
 .container{max-width:900px;margin:24px auto;padding:0 14px}
-.card{
- background:white;
- border-radius:18px;
- padding:20px;
- margin-bottom:18px;
- box-shadow:0 5px 22px #193b6410;
- border:1px solid #e8edf3;
-}
+.card{background:white;border-radius:18px;padding:20px;margin-bottom:18px;box-shadow:0 5px 22px #193b6410;border:1px solid #e8edf3}
 h2{font-size:18px;color:var(--navy);margin:0 0 15px}
-.grid{
- display:grid;
- grid-template-columns:repeat(2,minmax(0,1fr));
- gap:14px;
-}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
 label{display:block;font-size:13px;font-weight:700;margin-bottom:6px}
-input,select,textarea{
- width:100%;
- padding:12px;
- border:1px solid #dce4ed;
- border-radius:10px;
- background:#fbfcfe;
- color:var(--ink);
- font:inherit;
- font-size:14px;
- outline:none;
-}
+input,select,textarea{width:100%;padding:12px;border:1px solid #dce4ed;border-radius:10px;background:#fbfcfe;color:var(--ink);font:inherit;font-size:14px;outline:none}
 input:focus,select:focus,textarea:focus{border-color:var(--blue)}
 textarea{min-height:85px;resize:vertical}
 .field{margin-bottom:13px}
-button{
- border:0;
- border-radius:11px;
- padding:12px 17px;
- font:inherit;
- font-size:14px;
- font-weight:700;
- cursor:pointer;
-}
+button{border:0;border-radius:11px;padding:12px 17px;font:inherit;font-size:14px;font-weight:700;cursor:pointer}
 .primary{background:var(--navy);color:white}
 .secondary{background:#edf2f8;color:var(--navy)}
 .gold{background:var(--gold);color:#182d46}
 .actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:15px}
-.result{
- display:none;
- border:1px solid #e4d3a5;
- background:#fffdf7;
-}
+.result{display:none;border:1px solid #e4d3a5;background:#fffdf7}
 .result h2{color:#8b6722}
 .result h3{font-size:15px;color:var(--navy);margin:15px 0 5px}
 .result p{margin:4px 0}
 .result ul{margin:5px 0;padding-right:22px}
-.tag{
- display:inline-block;
- background:#edf3f9;
- color:var(--navy);
- border-radius:20px;
- padding:3px 10px;
- font-size:12px;
- margin:3px;
-}
+.tag{display:inline-block;background:#edf3f9;color:var(--navy);border-radius:20px;padding:3px 10px;font-size:12px;margin:3px}
 footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
-@media(max-width:600px){
- .grid{grid-template-columns:1fr}
- header h1{font-size:21px}
- .card{padding:16px}
-}
+@media(max-width:600px){.grid{grid-template-columns:1fr}header h1{font-size:21px}.card{padding:16px}}
 @media print{
  body{background:white}
  header{background:white!important;color:#173b68;border-bottom:2px solid #d5a94c}
@@ -125,7 +62,6 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
 
 <section class="card no-print">
  <h2>۱. مشخصات فعالیت آموزشی</h2>
-
  <div class="grid">
   <div class="field">
    <label for="grade">پایه تحصیلی</label>
@@ -138,7 +74,6 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
     <option value="ششم">ششم ابتدایی</option>
    </select>
   </div>
-
   <div class="field">
    <label for="subject">درس</label>
    <select id="subject">
@@ -151,12 +86,10 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
     <option>سایر</option>
    </select>
   </div>
-
   <div class="field">
    <label for="topic">موضوع یا مفهوم درس</label>
    <input id="topic" placeholder="مثلاً کسرها، چندضلعی‌ها، نیرو">
   </div>
-
   <div class="field">
    <label for="duration">زمان اجرا</label>
    <select id="duration">
@@ -166,7 +99,6 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
     <option>۴۵ دقیقه</option>
    </select>
   </div>
-
   <div class="field">
    <label for="method">نوع فعالیت</label>
    <select id="method">
@@ -179,18 +111,15 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
     <option>ترکیبی</option>
    </select>
   </div>
-
   <div class="field">
    <label for="tools">امکانات در دسترس</label>
    <input id="tools" placeholder="کاغذ، مداد، خط‌کش، وسایل ساده...">
   </div>
  </div>
-
  <div class="field">
   <label for="goal">هدف یادگیری</label>
-  <textarea id="goal" placeholder="دانش‌آموز در پایان فعالیت چه چیزی یاد بگیرد یا بتواند انجام دهد؟"></textarea>
+  <textarea id="goal" placeholder="دانش‌آموز در پایان فعالیت چه چیزی یاد بگیرد؟"></textarea>
  </div>
-
  <button class="primary" onclick="generate()">✨ طراحی فعالیت خلاقانه</button>
  <button class="secondary" onclick="resetForm()">پاک کردن فرم</button>
 </section>
@@ -210,7 +139,6 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
  <h2>۳. فعالیت ذخیره‌شده</h2>
  <div id="savedList">هنوز فعالیتی ذخیره نشده است.</div>
 </section>
-
 </main>
 
 <footer>
@@ -265,10 +193,8 @@ function generate(){
  const method=$("method").value;
  const tools=$("tools").value.trim() || "کاغذ و مداد و وسایل ساده کلاس";
  const goal=$("goal").value.trim() || "درک بهتر مفهوم و توانایی به‌کارگیری آن";
-
  const pool=ideas[subject] || ideas["سایر"];
- const index=Math.floor(Math.random()*pool.length);
- const idea=pool[index];
+ const idea=pool[Math.floor(Math.random()*pool.length)];
 
  currentActivity =
 `کارگاه خلاقیت اندیشه‌نگار
@@ -308,15 +234,15 @@ ${idea[1]}
 اندیشه‌نگار اندیشا | طراحی: زهرا صفری‌پور`;
 
  $("output").innerHTML=`
- <span class="tag">پایه ${grade}</span>
- <span class="tag">${subject}</span>
- <span class="tag">${duration}</span>
- <h3>${idea[0]}</h3>
+ <span class="tag">پایه ${escapeHTML(grade)}</span>
+ <span class="tag">${escapeHTML(subject)}</span>
+ <span class="tag">${escapeHTML(duration)}</span>
+ <h3>${escapeHTML(idea[0])}</h3>
  <p><b>موضوع:</b> ${escapeHTML(topic)}</p>
  <p><b>هدف یادگیری:</b> ${escapeHTML(goal)}</p>
  <p><b>وسایل:</b> ${escapeHTML(tools)}</p>
  <h3>شرح فعالیت</h3>
- <p>${idea[1]}</p>
+ <p>${escapeHTML(idea[1])}</p>
  <h3>مراحل اجرا</h3>
  <ol>
  <li>ایجاد انگیزه با یک پرسش یا موقعیت واقعی.</li>
@@ -335,14 +261,13 @@ ${idea[1]}
  <h3>پرسش پایانی</h3>
  <p>امروز چه چیزی یاد گرفتی که بتوانی در زندگی روزمره از آن استفاده کنی؟</p>
  <hr>
- <small>اندیشه‌نگار اندیشا | طراحی: زهرا صفری‌پور</small>
- `;
+ <small>اندیشه‌نگار اندیشا | طراحی: زهرا صفری‌پور</small>`;
  $("result").style.display="block";
  $("message").textContent="";
 }
 
 function escapeHTML(s){
- return s.replace(/[&<>"']/g,c=>({
+ return String(s).replace(/[&<>"']/g,c=>({
  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
  }[c]));
 }
@@ -371,15 +296,21 @@ function fallbackCopy(){
 
 function saveResult(){
  if(!currentActivity)return;
- let saved=JSON.parse(localStorage.getItem("andishaWorkshop")||"[]");
- saved.unshift({text:currentActivity,date:new Date().toLocaleDateString("fa-IR")});
- localStorage.setItem("andishaWorkshop",JSON.stringify(saved.slice(0,20)));
- showSaved();
- $("message").textContent="فعالیت در همین دستگاه ذخیره شد.";
+ try{
+  let saved=JSON.parse(localStorage.getItem("andishaWorkshop")||"[]");
+  saved.unshift({text:currentActivity,date:new Date().toLocaleDateString("fa-IR")});
+  localStorage.setItem("andishaWorkshop",JSON.stringify(saved.slice(0,20)));
+  showSaved();
+  $("message").textContent="فعالیت در همین دستگاه ذخیره شد.";
+ }catch(e){
+  $("message").textContent="ذخیره فعالیت انجام نشد.";
+ }
 }
 
 function showSaved(){
- const saved=JSON.parse(localStorage.getItem("andishaWorkshop")||"[]");
+ let saved=[];
+ try{saved=JSON.parse(localStorage.getItem("andishaWorkshop")||"[]");}
+ catch(e){saved=[];}
  if(!saved.length){
   $("savedList").textContent="هنوز فعالیتی ذخیره نشده است.";
   return;
@@ -387,13 +318,14 @@ function showSaved(){
  $("savedList").innerHTML=saved.map((item,i)=>`
  <div style="border-bottom:1px solid #eee;padding:10px 0">
  <b>فعالیت ${i+1}</b>
- <small> | ${item.date}</small>
+ <small> | ${escapeHTML(item.date)}</small>
  <button class="secondary" onclick="loadSaved(${i})">نمایش</button>
  <button class="secondary" onclick="deleteSaved(${i})">حذف</button>
  </div>`).join("");
 }
 function loadSaved(i){
  const saved=JSON.parse(localStorage.getItem("andishaWorkshop")||"[]");
+ if(!saved[i])return;
  currentActivity=saved[i].text;
  $("output").innerHTML="<pre style='white-space:pre-wrap;font-family:inherit'>"+escapeHTML(currentActivity)+"</pre>";
  $("result").style.display="block";
@@ -411,6 +343,8 @@ function resetForm(){
  currentActivity="";
 }
 showSaved();
+</script>
+
 <script src="./bridge.js"></script>
 </body>
 </html>
