@@ -1,0 +1,134 @@
+
+(function () {
+  "use strict";
+
+  const KEY = "andisha_pending_activity";
+
+  function makeButton(text, className) {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.textContent = text;
+    button.className = className || "secondary";
+    return button;
+  }
+
+  function initWorkshop() {
+    const actions = document.querySelector("#result .actions");
+    const output = document.getElementById("output");
+
+    if (!actions || !output || document.getElementById("sendToLesson")) return;
+
+    const button = makeButton("📘 افزودن به طرح درس", "primary");
+    button.id = "sendToLesson";
+
+    button.addEventListener("click", function () {
+      const activity = output.innerText.trim();
+
+      if (!activity) {
+        alert("ابتدا یک فعالیت طراحی کن.");
+        return;
+      }
+
+      try {
+        localStorage.setItem(KEY, JSON.stringify({
+          text: activity,
+          date: new Date().toISOString()
+        }));
+
+        alert("فعالیت آماده انتقال به اندیشه‌نگار شد.");
+      } catch (error) {
+        alert("ذخیره فعالیت انجام نشد.");
+      }
+    });
+
+    actions.appendChild(button);
+  }
+
+  function initMainPage() {
+    let saved;
+
+    try {
+      saved = JSON.parse(localStorage.getItem(KEY) || "null");
+    } catch (error) {
+      return;
+    }
+
+    if (!saved || !saved.text) return;
+
+    const panel = document.createElement("section");
+    panel.style.cssText = [
+      "position:fixed",
+      "bottom:15px",
+      "right:12px",
+      "left:12px",
+      "z-index:99999",
+      "background:#fff",
+      "border:2px solid #d5a94c",
+      "border-radius:16px",
+      "padding:16px",
+      "box-shadow:0 5px 25px #0002",
+      "font-family:Tahoma,sans-serif",
+      "direction:rtl"
+    ].join(";");
+
+    const title = document.createElement("strong");
+    title.textContent = "🌱 فعالیت آماده افزودن به طرح درس";
+
+    const description = document.createElement("p");
+    description.textContent =
+      "فعالیت طراحی‌شده از کارگاه خلاقیت دریافت شد. آن را کپی کن و در بخش مربوط به فعالیت‌های طرح درس قرار بده.";
+
+    const copy = makeButton("کپی فعالیت");
+    copy.style.background = "#173b68";
+    copy.style.color = "#fff";
+
+    copy.addEventListener("click", async function () {
+      try {
+        await navigator.clipboard.writeText(saved.text);
+        alert("فعالیت کپی شد. حالا آن را در طرح درس جای‌گذاری کن.");
+      } catch (error) {
+        const area = document.createElement("textarea");
+        area.value = saved.text;
+        panel.appendChild(area);
+        area.select();
+
+        try {
+          document.execCommand("copy");
+          alert("فعالیت کپی شد.");
+        } catch (e) {
+          alert("کپی خودکار ممکن نشد؛ متن را انتخاب و کپی کن.");
+        }
+
+        area.remove();
+      }
+    });
+
+    const close = makeButton("بستن");
+    close.addEventListener("click", function () {
+      panel.remove();
+    });
+
+    const clear = makeButton("حذف فعالیت منتقل‌شده");
+    clear.addEventListener("click", function () {
+      localStorage.removeItem(KEY);
+      panel.remove();
+    });
+
+    panel.append(title, description, copy, close, clear);
+    document.body.appendChild(panel);
+  }
+
+  function start() {
+    if (location.pathname.endsWith("/workshop.html")) {
+      initWorkshop();
+    } else {
+      initMainPage();
+    }
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", start);
+  } else {
+    start();
+  }
+})();
