@@ -780,7 +780,7 @@ function renderTimingSection(d,p,session){
   const rows=p.rows.map(r=>r.slice());
   if(session&&session.index>1)rows[0][3]='مرور جلسه قبل و بررسی تکلیف؛ '+rows[0][3];
   if(session&&session.index<(d.sessions||1))rows[rows.length-1][3]+=' و آماده‌سازی جلسه بعد';
-  const tbody=rows.map(r=>'<tr>'+r.map((v,i)=>`<td${i===0?' style="white-space:nowrap"':''} contenteditable="true">${esc(i===2?fa(v):v)}</td>`).join('')+'</tr>').join('');
+  const tbody=rows.map(r=>'<tr>'+r.map((v,i)=>`<td${i===0?' style="white-space:nowrap"':''} contenteditable="true">${i===3?renderActivityCell(v):esc(i===2?fa(v):v)}</td>`).join('')+'</tr>').join('');
   return `<section class="lesson-section"><h3><span class="num">۷</span>جدول زمان‌بندی</h3><div style="overflow-x:auto"><table class="lesson-table"><thead><tr><th>مرحله</th><th>عنوان</th><th>زمان</th><th>فعالیت</th><th>ارزشیابی</th></tr></thead><tbody>${tbody}</tbody><tfoot><tr><th colspan="2">جمع</th><th>${fa(d.duration)} دقیقه</th><td colspan="2">یادگیری فعال، مشاهده و بازخورد</td></tr></tfoot></table></div></section>`;
 }
 function renderHomeworkSection(d){return `<section class="lesson-section"><h3><span class="num">۸</span>تکلیف و پیگیری</h3>${editable('p',`تمرین: یک نمونه تازه از «${d.topic||'موضوع درس'}» در محیط یا کتاب بیابید و جلسه بعد ارائه دهید.`)}</section>`;}
