@@ -6,43 +6,149 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#173b68">
 <title>کارگاه خلاقیت | اندیشه‌نگار اندیشا</title>
+
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap');
+
 :root{
- --navy:#173b68;--blue:#245b91;--gold:#d5a94c;
- --bg:#f3f6fa;--ink:#243449;--muted:#718096;
+ --navy:#173b68;
+ --blue:#245b91;
+ --gold:#d5a94c;
+ --bg:#f3f6fa;
+ --ink:#243449;
+ --muted:#718096;
 }
+
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:Vazirmatn,Tahoma,sans-serif;line-height:1.9}
-header{background:linear-gradient(135deg,#102d50,#245b91);color:white;padding:25px 18px 35px;text-align:center;border-bottom:4px solid var(--gold)}
+
+body{
+ margin:0;
+ background:var(--bg);
+ color:var(--ink);
+ font-family:Vazirmatn,Tahoma,sans-serif;
+ line-height:1.9;
+}
+
+header{
+ background:linear-gradient(135deg,#102d50,#245b91);
+ color:white;
+ padding:25px 18px 35px;
+ text-align:center;
+ border-bottom:4px solid var(--gold);
+}
+
 header .brand{font-size:13px;color:#e9d39d}
 header h1{font-size:25px;margin:8px 0}
 header p{font-size:13px;margin:0;color:#e3eaf3}
-.container{max-width:900px;margin:24px auto;padding:0 14px}
-.card{background:white;border-radius:18px;padding:20px;margin-bottom:18px;box-shadow:0 5px 22px #193b6410;border:1px solid #e8edf3}
+
+.container{
+ max-width:900px;
+ margin:24px auto;
+ padding:0 14px;
+}
+
+.card{
+ background:white;
+ border-radius:18px;
+ padding:20px;
+ margin-bottom:18px;
+ box-shadow:0 5px 22px #193b6410;
+ border:1px solid #e8edf3;
+}
+
 h2{font-size:18px;color:var(--navy);margin:0 0 15px}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
-label{display:block;font-size:13px;font-weight:700;margin-bottom:6px}
-input,select,textarea{width:100%;padding:12px;border:1px solid #dce4ed;border-radius:10px;background:#fbfcfe;color:var(--ink);font:inherit;font-size:14px;outline:none}
+
+.grid{
+ display:grid;
+ grid-template-columns:repeat(2,minmax(0,1fr));
+ gap:14px;
+}
+
+label{
+ display:block;
+ font-size:13px;
+ font-weight:700;
+ margin-bottom:6px;
+}
+
+input,select,textarea{
+ width:100%;
+ padding:12px;
+ border:1px solid #dce4ed;
+ border-radius:10px;
+ background:#fbfcfe;
+ color:var(--ink);
+ font:inherit;
+ font-size:14px;
+ outline:none;
+}
+
 input:focus,select:focus,textarea:focus{border-color:var(--blue)}
 textarea{min-height:85px;resize:vertical}
 .field{margin-bottom:13px}
-button{border:0;border-radius:11px;padding:12px 17px;font:inherit;font-size:14px;font-weight:700;cursor:pointer}
+
+button{
+ border:0;
+ border-radius:11px;
+ padding:12px 17px;
+ font:inherit;
+ font-size:14px;
+ font-weight:700;
+ cursor:pointer;
+}
+
 .primary{background:var(--navy);color:white}
 .secondary{background:#edf2f8;color:var(--navy)}
 .gold{background:var(--gold);color:#182d46}
-.actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:15px}
-.result{display:none;border:1px solid #e4d3a5;background:#fffdf7}
+
+.actions{
+ display:flex;
+ flex-wrap:wrap;
+ gap:9px;
+ margin-top:15px;
+}
+
+.result{
+ display:none;
+ border:1px solid #e4d3a5;
+ background:#fffdf7;
+}
+
 .result h2{color:#8b6722}
 .result h3{font-size:15px;color:var(--navy);margin:15px 0 5px}
 .result p{margin:4px 0}
 .result ul{margin:5px 0;padding-right:22px}
-.tag{display:inline-block;background:#edf3f9;color:var(--navy);border-radius:20px;padding:3px 10px;font-size:12px;margin:3px}
-footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
-@media(max-width:600px){.grid{grid-template-columns:1fr}header h1{font-size:21px}.card{padding:16px}}
+
+.tag{
+ display:inline-block;
+ background:#edf3f9;
+ color:var(--navy);
+ border-radius:20px;
+ padding:3px 10px;
+ font-size:12px;
+ margin:3px;
+}
+
+footer{
+ text-align:center;
+ color:var(--muted);
+ font-size:12px;
+ padding:20px;
+}
+
+@media(max-width:600px){
+ .grid{grid-template-columns:1fr}
+ header h1{font-size:21px}
+ .card{padding:16px}
+}
+
 @media print{
  body{background:white}
- header{background:white!important;color:#173b68;border-bottom:2px solid #d5a94c}
+ header{
+  background:white!important;
+  color:#173b68;
+  border-bottom:2px solid #d5a94c;
+ }
  header p,.no-print,footer{display:none!important}
  .container{max-width:100%;margin:0}
  .card{box-shadow:none;border:0}
@@ -50,6 +156,7 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
 }
 </style>
 </head>
+
 <body>
 
 <header>
@@ -62,7 +169,9 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
 
 <section class="card no-print">
  <h2>۱. مشخصات فعالیت آموزشی</h2>
+
  <div class="grid">
+
   <div class="field">
    <label for="grade">پایه تحصیلی</label>
    <select id="grade">
@@ -74,6 +183,7 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
     <option value="ششم">ششم ابتدایی</option>
    </select>
   </div>
+
   <div class="field">
    <label for="subject">درس</label>
    <select id="subject">
@@ -86,10 +196,12 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
     <option>سایر</option>
    </select>
   </div>
+
   <div class="field">
    <label for="topic">موضوع یا مفهوم درس</label>
    <input id="topic" placeholder="مثلاً کسرها، چندضلعی‌ها، نیرو">
   </div>
+
   <div class="field">
    <label for="duration">زمان اجرا</label>
    <select id="duration">
@@ -99,6 +211,7 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
     <option>۴۵ دقیقه</option>
    </select>
   </div>
+
   <div class="field">
    <label for="method">نوع فعالیت</label>
    <select id="method">
@@ -111,15 +224,19 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
     <option>ترکیبی</option>
    </select>
   </div>
+
   <div class="field">
    <label for="tools">امکانات در دسترس</label>
    <input id="tools" placeholder="کاغذ، مداد، خط‌کش، وسایل ساده...">
   </div>
+
  </div>
+
  <div class="field">
   <label for="goal">هدف یادگیری</label>
   <textarea id="goal" placeholder="دانش‌آموز در پایان فعالیت چه چیزی یاد بگیرد؟"></textarea>
  </div>
+
  <button class="primary" onclick="generate()">✨ طراحی فعالیت خلاقانه</button>
  <button class="secondary" onclick="resetForm()">پاک کردن فرم</button>
 </section>
@@ -127,11 +244,13 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
 <section class="card result" id="result">
  <h2>۲. طرح فعالیت خلاقانه</h2>
  <div id="output"></div>
+
  <div class="actions no-print">
   <button class="primary" onclick="copyResult()">کپی فعالیت</button>
   <button class="gold" onclick="saveResult()">ذخیره فعالیت</button>
   <button class="secondary" onclick="window.print()">چاپ فعالیت</button>
  </div>
+
  <p id="message" class="no-print"></p>
 </section>
 
@@ -139,6 +258,7 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
  <h2>۳. فعالیت ذخیره‌شده</h2>
  <div id="savedList">هنوز فعالیتی ذخیره نشده است.</div>
 </section>
+
 </main>
 
 <footer>
@@ -157,111 +277,166 @@ const ideas = {
   ["کارآگاه الگوها","گروه‌ها الگوهای عددی یا شکلی می‌سازند و از گروه دیگر می‌خواهند قانون الگو را کشف کند."],
   ["آشپزخانه کسرها","دانش‌آموزان با نقاشی یا کاغذهای تقسیم‌شده، مفهوم قسمت‌های مساوی و کسرها را نمایش می‌دهند."]
  ],
+
  "علوم": [
   ["آزمایشگاه کوچک","دانش‌آموزان با وسایل ساده یک مشاهده علمی انجام می‌دهند، پیش‌بینی می‌کنند و نتیجه را ثبت می‌کنند."],
   ["کارآگاه طبیعت","گروه‌ها یک پدیده طبیعی را مشاهده و درباره علت آن پرسش‌سازی می‌کنند."],
   ["مخترع کوچک","دانش‌آموزان برای یک مسئله ساده روزمره، راه‌حل یا وسیله‌ای با مواد در دسترس طراحی می‌کنند."]
  ],
+
  "فارسی": [
   ["داستان زنجیره‌ای","هر دانش‌آموز یک جمله به داستان گروه اضافه می‌کند و در پایان برای داستان عنوان انتخاب می‌کنند."],
   ["کارگاه واژه‌سازی","دانش‌آموزان با واژه‌های مشخص، جمله و عبارت تازه می‌سازند و کاربرد واژه‌ها را توضیح می‌دهند."],
   ["خبرنگاران کلاس","دانش‌آموزان یک اتفاق ساده را در قالب خبر کوتاه و با رعایت ترتیب رویدادها می‌نویسند."]
  ],
+
  "مطالعات اجتماعی": [
   ["شهروند مسئول","گروه‌ها برای بهتر شدن یک فضای عمومی، پیشنهادهای عملی طراحی می‌کنند."],
   ["نقشه محله من","دانش‌آموزان نقشه ساده‌ای از محله یا مسیرهای آشنا ترسیم می‌کنند."]
  ],
+
  "هنر": [
   ["هنر با اشکال","دانش‌آموزان با ترکیب شکل‌های ساده، یک اثر تصویری می‌سازند و درباره انتخاب‌هایشان توضیح می‌دهند."],
   ["داستان تصویری","یک مفهوم درسی را در سه یا چهار قاب تصویری روایت می‌کنند."]
  ],
+
  "قرآن و هدیه‌ها": [
   ["پیام در زندگی","دانش‌آموزان یک پیام اخلاقی را به یک موقعیت روزمره پیوند می‌دهند و راهکار پیشنهاد می‌کنند."],
   ["کارت مهربانی","هر گروه یک کارت با پیام مثبت و یک نمونه رفتار مناسب طراحی می‌کند."]
  ],
+
  "سایر": [
   ["چالش ایده‌پردازی","دانش‌آموزان برای موضوع انتخابی، چند راه‌حل پیشنهاد می‌دهند و بهترین ایده را با دلیل انتخاب می‌کنند."],
   ["یادگیری در نقش","دانش‌آموزان با ایفای نقش، مفهوم درس را در یک موقعیت واقعی تمرین می‌کنند."]
  ]
 };
 
- 
-function selectSmartIdea(subject, topic, grade, method) {
-  const t = String(topic || "")
-    .replace(/[يى]/g, "ی")
-    .replace(/ك/g, "ک");
+// یکسان‌سازی حروف فارسی برای تشخیص موضوع
+function normalizeText(text){
+ return String(text || "")
+  .replace(/ي/g,"ی")
+  .replace(/ك/g,"ک")
+  .replace(/\u200c/g," ")
+  .replace(/\s+/g," ")
+  .trim();
+}
 
-  let idea = null;
+// انتخاب فعالیت بر اساس موضوع درس
+function selectSmartIdea(subject,topic,grade){
 
-  if (subject === "ریاضی") {
-    if (/کسر|نصف|ربع|مخرج|صورت/.test(t)) {
-      idea = ["آشپزخانه کسرها",
-        "دانش‌آموزان با شکل‌ها و کاغذهای تقسیم‌شده، کسرها را نمایش می‌دهند و درباره قسمت‌های مساوی گفت‌وگو می‌کنند."];
-    } else if (/چندضلعی|مثلث|مربع|مستطیل|هندسه|زاویه/.test(t)) {
-      idea = ["کارگاه هندسه",
-        "دانش‌آموزان شکل‌های هندسی را در محیط کلاس پیدا می‌کنند، ویژگی‌های آن‌ها را مقایسه و یک طرح هندسی می‌سازند."];
-    } else if (/الگو|دنباله/.test(t)) {
-      idea = ["کارآگاه الگوها",
-        "گروه‌ها الگوهای عددی و تصویری می‌سازند و قانون هر الگو را برای دیگران توضیح می‌دهند."];
-    } else if (/ضرب|تقسیم|جمع|تفریق/.test(t)) {
-      idea = ["چالش محاسبه",
-        "دانش‌آموزان با کارت‌های عددی مسئله طراحی می‌کنند، راه‌حل‌های خود را مقایسه و دلیل انتخابشان را بیان می‌کنند."];
-    }
+ const t = normalizeText(topic);
+
+ const rules = [
+  {
+   words:["کسر","صورت","مخرج","نصف","ربع"],
+   subject:"ریاضی",
+   title:"آشپزخانه کسرها",
+   desc:"دانش‌آموزان با نوارهای کاغذی یا شکل‌های رسم‌شده، یک واحد را به قسمت‌های مساوی تقسیم می‌کنند. سپس کسرهای ساخته‌شده را نام‌گذاری و با یکدیگر مقایسه می‌کنند."
+  },
+  {
+   words:["چندضلعی","مثلث","مربع","مستطیل","زاویه","هندسه"],
+   subject:"ریاضی",
+   title:"شهر هندسی من",
+   desc:"گروه‌ها با رسم شکل‌های هندسی، نقشه یک شهر کوچک را می‌سازند. سپس تعداد ضلع‌ها، رأس‌ها و ویژگی شکل‌های به‌کاررفته را توضیح می‌دهند."
+  },
+  {
+   words:["الگو","دنباله","تقارن"],
+   subject:"ریاضی",
+   title:"کارآگاه الگوها",
+   desc:"دانش‌آموزان یک الگوی عددی یا تصویری می‌سازند. گروه دیگر باید قانون آن را کشف کند و ادامه الگو را همراه با دلیل ارائه دهد."
+  },
+  {
+   words:["ضرب","تقسیم","جمع","تفریق","عملیات"],
+   subject:"ریاضی",
+   title:"فروشگاه ریاضی",
+   desc:"دانش‌آموزان با کارت‌های قیمت و خرید فرضی، مسئله‌های متناسب با موضوع درس را حل می‌کنند و روش محاسبه خود را توضیح می‌دهند."
+  },
+  {
+   words:["نیرو","حرکت","اصطکاک","هل","کشیدن"],
+   subject:"علوم",
+   title:"کارآگاه نیروها",
+   desc:"دانش‌آموزان چند موقعیت ساده از هل دادن و کشیدن را بررسی می‌کنند، پیش‌بینی خود را بیان می‌کنند و نتیجه مشاهده را در جدول ثبت می‌کنند."
+  },
+  {
+   words:["گیاه","ریشه","برگ","رشد","دانه"],
+   subject:"علوم",
+   title:"گزارشگران رشد گیاه",
+   desc:"دانش‌آموزان تصویر یا نمونه یک گیاه را بررسی می‌کنند، بخش‌های آن را نام می‌برند و درباره نقش هر بخش گفت‌وگو می‌کنند."
+  },
+  {
+   words:["آب","چرخه","تبخیر","باران"],
+   subject:"علوم",
+   title:"سفر قطره آب",
+   desc:"دانش‌آموزان مسیر حرکت آب در طبیعت را با نقاشی یا کارت‌های تصویری نمایش می‌دهند و مراحل چرخه آب را به ترتیب توضیح می‌دهند."
+  },
+  {
+   words:["مترادف","متضاد","هم معنی","واژه","کلمه"],
+   subject:"فارسی",
+   title:"کارآگاه واژه‌ها",
+   desc:"گروه‌ها کارت واژه‌ها را دسته‌بندی می‌کنند، واژه‌های هم‌معنی یا مخالف را پیدا می‌کنند و برای هرکدام جمله می‌سازند."
+  },
+  {
+   words:["داستان","روایت","شخصیت","جمله"],
+   subject:"فارسی",
+   title:"داستان‌سازان خلاق",
+   desc:"دانش‌آموزان با چند واژه پیشنهادی، داستانی کوتاه می‌سازند. سپس عنوان، شخصیت‌ها و ترتیب رویدادها را مشخص می‌کنند."
   }
+ ];
 
-  if (subject === "علوم") {
-    if (/نیرو|حرکت|اصطکاک/.test(t)) {
-      idea = ["آزمایشگاه نیرو",
-        "دانش‌آموزان حرکت اجسام را مشاهده می‌کنند و درباره اثر نیرو بر حرکت گفت‌وگو می‌کنند."];
-    } else if (/گیاه|رشد|ریشه/.test(t)) {
-      idea = ["کارآگاه گیاهان",
-        "دانش‌آموزان بخش‌های گیاه را بررسی می‌کنند و نیازهای آن را در قالب یک پوستر معرفی می‌کنند."];
-    } else if (/آب|چرخه/.test(t)) {
-      idea = ["سفر قطره آب",
-        "دانش‌آموزان مسیر آب در طبیعت را با نقاشی و روایت گروهی نمایش می‌دهند."];
-    }
-  }
+ const matched = rules.find(rule =>
+  (!rule.subject || rule.subject === subject) &&
+  rule.words.some(word => t.includes(normalizeText(word)))
+ );
 
-  if (subject === "فارسی") {
-    if (/واژه|کلمه|مترادف|متضاد/.test(t)) {
-      idea = ["کارگاه واژه‌سازی",
-        "دانش‌آموزان کارت واژه می‌سازند و با آن‌ها جمله‌های تازه و معنادار می‌نویسند."];
-    } else if (/داستان|قصه|روایت/.test(t)) {
-      idea = ["داستان‌سازان کوچک",
-        "گروه‌ها داستانی کوتاه با آغاز، میانه و پایان طراحی و برای کلاس روایت می‌کنند."];
-    }
-  }
+ if(matched){
+  return [matched.title,matched.desc];
+ }
 
-  if (!idea) {
-    const pool = ideas[subject] || ideas["سایر"];
-    idea = pool[Math.floor(Math.random() * pool.length)];
-  }
+ const pool = ideas[subject] || ideas["سایر"];
+ const idea = pool[Math.floor(Math.random()*pool.length)];
 
-  const level = {
-    "اول": "با تصویر، بازی و وسایل ملموس",
-    "دوم": "با مثال‌های عینی و فعالیت کوتاه",
-    "سوم": "با مشاهده، دسته‌بندی و توضیح ساده",
-    "چهارم": "با مقایسه، حل مسئله و گفت‌وگوی گروهی",
-    "پنجم": "با استدلال، کاربرد و حل مسئله",
-    "ششم": "با تحلیل، ارائه راه‌حل و چالش گروهی"
-  };
-
-  return [
-    idea[0],
-    idea[1] + " سطح اجرا: " + (level[grade] || "متناسب با پایه تحصیلی") + "."
-  ];
+ return [
+  idea[0],
+  idea[1] + " دانش‌آموزان باید موضوع «" + topic + "» را در فعالیت به کار ببرند و نتیجه یادگیری خود را توضیح دهند."
+ ];
 }
 
 function generate(){
- const grade=$("grade").value;
- const subject=$("subject").value;
- const topic=$("topic").value.trim() || "مفهوم انتخابی درس";
- const duration=$("duration").value;
- const method=$("method").value;
- const tools=$("tools").value.trim() || "کاغذ و مداد و وسایل ساده کلاس";
- const goal=$("goal").value.trim() || "درک بهتر مفهوم و توانایی به‌کارگیری آن";
- const pool=ideas[subject] || ideas["سایر"];
- const idea=pool[Math.floor(Math.random()*pool.length)];
+
+ const grade = $("grade").value;
+ const subject = $("subject").value;
+ const topic = $("topic").value.trim() || "مفهوم انتخابی درس";
+ const duration = $("duration").value;
+ const method = $("method").value;
+ const tools = $("tools").value.trim() || "کاغذ و مداد و وسایل ساده کلاس";
+ const goal = $("goal").value.trim() || "درک بهتر مفهوم و توانایی به‌کارگیری آن";
+
+ const idea = selectSmartIdea(subject,topic,grade);
+
+ const methodText = {
+  "بازی آموزشی":"فعالیت در قالب بازی آموزشی و رعایت نوبت انجام می‌شود.",
+  "آزمایش و مشاهده":"دانش‌آموزان پیش‌بینی می‌کنند، مشاهده انجام می‌دهند و نتیجه را ثبت می‌کنند.",
+  "کار گروهی":"دانش‌آموزان در گروه‌های کوچک همکاری و نتیجه مشترک ارائه می‌کنند.",
+  "ساخت و دست‌ورزی":"دانش‌آموزان با وسایل ساده یک نمونه یا محصول آموزشی می‌سازند.",
+  "داستان و مسئله":"مفهوم درس در قالب داستان و یک مسئله واقعی بررسی می‌شود.",
+  "پروژه خلاقانه":"دانش‌آموزان یک محصول یا راه‌حل خلاقانه طراحی و ارائه می‌کنند.",
+  "ترکیبی":"فعالیت با ترکیبی از بازی، گفت‌وگو، ساخت و ارائه اجرا می‌شود."
+ };
+
+ const stages = [
+  "ایجاد انگیزه: معلم با یک پرسش یا موقعیت واقعی، ذهن دانش‌آموزان را درگیر می‌کند.",
+  "کاوش: دانش‌آموزان در گروه‌های کوچک درباره موضوع گفت‌وگو و ایده‌پردازی می‌کنند.",
+  "آفرینش: هر گروه فعالیت را اجرا می‌کند و نتیجه کار خود را می‌سازد.",
+  "ارائه: گروه‌ها یافته‌ها و راه‌حل‌های خود را برای کلاس توضیح می‌دهند.",
+  "جمع‌بندی: معلم نکته اصلی درس را با مشارکت دانش‌آموزان مرور می‌کند."
+ ];
+
+ const evaluations = [
+  "مشارکت و همکاری در گروه",
+  "درک مفهوم اصلی درس",
+  "توانایی توضیح دادن و ارائه نتیجه",
+  "خلاقیت در راه‌حل‌ها"
+ ];
 
  currentActivity =
 `کارگاه خلاقیت اندیشه‌نگار
@@ -282,135 +457,185 @@ ${tools}
 شرح فعالیت:
 ${idea[1]}
 
+شیوه اجرا:
+${methodText[method] || methodText["ترکیبی"]}
+
 مراحل اجرا:
-۱. ایجاد انگیزه: معلم با یک پرسش یا موقعیت واقعی، ذهن دانش‌آموزان را درگیر می‌کند.
-۲. کاوش: دانش‌آموزان در گروه‌های کوچک درباره موضوع گفت‌وگو و ایده‌پردازی می‌کنند.
-۳. آفرینش: هر گروه فعالیت را اجرا می‌کند و نتیجه کار خود را می‌سازد.
-۴. ارائه: گروه‌ها یافته‌ها و راه‌حل‌های خود را برای کلاس توضیح می‌دهند.
-۵. جمع‌بندی: معلم نکته اصلی درس را با مشارکت دانش‌آموزان مرور می‌کند.
+${stages.map((s,i)=>(i+1)+". "+s).join("\n")}
 
 ارزشیابی:
-- مشارکت و همکاری در گروه
-- درک مفهوم اصلی درس
-- توانایی توضیح دادن و ارائه نتیجه
-- خلاقیت در راه‌حل‌ها
+${evaluations.map(x=>"- "+x).join("\n")}
 
 پرسش پایانی:
 امروز چه چیزی یاد گرفتی که بتوانی در زندگی روزمره از آن استفاده کنی؟
 
 اندیشه‌نگار اندیشا | طراحی: زهرا صفری‌پور`;
 
- $("output").innerHTML=`
- <span class="tag">پایه ${escapeHTML(grade)}</span>
- <span class="tag">${escapeHTML(subject)}</span>
- <span class="tag">${escapeHTML(duration)}</span>
- <h3>${escapeHTML(idea[0])}</h3>
- <p><b>موضوع:</b> ${escapeHTML(topic)}</p>
- <p><b>هدف یادگیری:</b> ${escapeHTML(goal)}</p>
- <p><b>وسایل:</b> ${escapeHTML(tools)}</p>
- <h3>شرح فعالیت</h3>
- <p>${escapeHTML(idea[1])}</p>
- <h3>مراحل اجرا</h3>
- <ol>
- <li>ایجاد انگیزه با یک پرسش یا موقعیت واقعی.</li>
- <li>کاوش و گفت‌وگوی گروهی درباره موضوع.</li>
- <li>اجرای فعالیت و ساخت محصول یا ارائه راه‌حل.</li>
- <li>ارائه نتیجه کار گروه‌ها.</li>
- <li>جمع‌بندی و مرور آموخته‌ها.</li>
- </ol>
- <h3>ارزشیابی</h3>
- <ul>
- <li>مشارکت و همکاری</li>
- <li>درک مفهوم اصلی</li>
- <li>توضیح نتیجه و استدلال</li>
- <li>خلاقیت در انجام فعالیت</li>
- </ul>
- <h3>پرسش پایانی</h3>
- <p>امروز چه چیزی یاد گرفتی که بتوانی در زندگی روزمره از آن استفاده کنی؟</p>
- <hr>
- <small>اندیشه‌نگار اندیشا | طراحی: زهرا صفری‌پور</small>`;
- $("result").style.display="block";
- $("message").textContent="";
+ $("output").innerHTML = `
+  <span class="tag">پایه ${escapeHTML(grade)}</span>
+  <span class="tag">${escapeHTML(subject)}</span>
+  <span class="tag">${escapeHTML(duration)}</span>
+  <span class="tag">${escapeHTML(method)}</span>
+
+  <h3>${escapeHTML(idea[0])}</h3>
+  <p><b>موضوع:</b> ${escapeHTML(topic)}</p>
+  <p><b>هدف یادگیری:</b> ${escapeHTML(goal)}</p>
+  <p><b>وسایل موردنیاز:</b> ${escapeHTML(tools)}</p>
+
+  <h3>شرح فعالیت</h3>
+  <p>${escapeHTML(idea[1])}</p>
+
+  <h3>شیوه اجرا</h3>
+  <p>${escapeHTML(methodText[method] || methodText["ترکیبی"])}</p>
+
+  <h3>مراحل اجرا</h3>
+  <ol>
+   ${stages.map(s=>`<li>${escapeHTML(s)}</li>`).join("")}
+  </ol>
+
+  <h3>ارزشیابی</h3>
+  <ul>
+   ${evaluations.map(x=>`<li>${escapeHTML(x)}</li>`).join("")}
+  </ul>
+
+  <h3>پرسش پایانی</h3>
+  <p>امروز چه چیزی یاد گرفتی که بتوانی در زندگی روزمره از آن استفاده کنی؟</p>
+
+  <hr>
+  <small>اندیشه‌نگار اندیشا | طراحی: زهرا صفری‌پور</small>
+ `;
+
+ $("result").style.display = "block";
+ $("message").textContent = "فعالیت متناسب با موضوع درس طراحی شد.";
 }
 
 function escapeHTML(s){
  return String(s).replace(/[&<>"']/g,c=>({
- "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+  "&":"&amp;",
+  "<":"&lt;",
+  ">":"&gt;",
+  '"':"&quot;",
+  "'":"&#39;"
  }[c]));
 }
 
 function copyResult(){
  if(!currentActivity)return;
+
  if(navigator.clipboard && window.isSecureContext){
   navigator.clipboard.writeText(currentActivity)
    .then(()=>$("message").textContent="فعالیت کپی شد.")
    .catch(()=>fallbackCopy());
- }else fallbackCopy();
+ }else{
+  fallbackCopy();
+ }
 }
+
 function fallbackCopy(){
  const area=document.createElement("textarea");
  area.value=currentActivity;
  document.body.appendChild(area);
  area.select();
+
  try{
   document.execCommand("copy");
   $("message").textContent="فعالیت کپی شد.";
  }catch(e){
   $("message").textContent="کپی خودکار ممکن نشد.";
  }
+
  area.remove();
 }
 
 function saveResult(){
  if(!currentActivity)return;
+
  try{
   let saved=JSON.parse(localStorage.getItem("andishaWorkshop")||"[]");
-  saved.unshift({text:currentActivity,date:new Date().toLocaleDateString("fa-IR")});
+
+  saved.unshift({
+   text:currentActivity,
+   date:new Date().toLocaleDateString("fa-IR")
+  });
+
   localStorage.setItem("andishaWorkshop",JSON.stringify(saved.slice(0,20)));
   showSaved();
   $("message").textContent="فعالیت در همین دستگاه ذخیره شد.";
+
  }catch(e){
   $("message").textContent="ذخیره فعالیت انجام نشد.";
  }
 }
 
 function showSaved(){
+
  let saved=[];
- try{saved=JSON.parse(localStorage.getItem("andishaWorkshop")||"[]");}
- catch(e){saved=[];}
+
+ try{
+  saved=JSON.parse(localStorage.getItem("andishaWorkshop")||"[]");
+ }catch(e){
+  saved=[];
+ }
+
  if(!saved.length){
   $("savedList").textContent="هنوز فعالیتی ذخیره نشده است.";
   return;
  }
+
  $("savedList").innerHTML=saved.map((item,i)=>`
- <div style="border-bottom:1px solid #eee;padding:10px 0">
- <b>فعالیت ${i+1}</b>
- <small> | ${escapeHTML(item.date)}</small>
- <button class="secondary" onclick="loadSaved(${i})">نمایش</button>
- <button class="secondary" onclick="deleteSaved(${i})">حذف</button>
- </div>`).join("");
+  <div style="border-bottom:1px solid #eee;padding:10px 0">
+   <b>فعالیت ${i+1}</b>
+   <small> | ${escapeHTML(item.date)}</small>
+   <button class="secondary" onclick="loadSaved(${i})">نمایش</button>
+   <button class="secondary" onclick="deleteSaved(${i})">حذف</button>
+  </div>
+ `).join("");
 }
+
 function loadSaved(i){
+
  const saved=JSON.parse(localStorage.getItem("andishaWorkshop")||"[]");
  if(!saved[i])return;
+
  currentActivity=saved[i].text;
- $("output").innerHTML="<pre style='white-space:pre-wrap;font-family:inherit'>"+escapeHTML(currentActivity)+"</pre>";
+
+ $("output").innerHTML=
+  "<pre style='white-space:pre-wrap;font-family:inherit'>"+
+  escapeHTML(currentActivity)+
+  "</pre>";
+
  $("result").style.display="block";
- window.scrollTo({top:$("result").offsetTop,behavior:"smooth"});
+
+ window.scrollTo({
+  top:$("result").offsetTop,
+  behavior:"smooth"
+ });
 }
+
 function deleteSaved(i){
+
  const saved=JSON.parse(localStorage.getItem("andishaWorkshop")||"[]");
+
  saved.splice(i,1);
+
  localStorage.setItem("andishaWorkshop",JSON.stringify(saved));
+
  showSaved();
 }
+
 function resetForm(){
+
  ["topic","tools","goal"].forEach(id=>$(id).value="");
+
  $("result").style.display="none";
+ $("message").textContent="";
  currentActivity="";
 }
+
 showSaved();
 </script>
+
 <script src="./bridge.js?v=5"></script>
+
 </body>
 </html>
