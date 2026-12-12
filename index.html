@@ -750,7 +750,32 @@ function renderObjectivesSection(specifics){
 function renderBehaviorsSection(b){return `<section class="lesson-section"><h3><span class="num">۳</span>اهداف رفتاری (سنجش‌پذیر)</h3>${bloomListHtml(b)}</section>`;}
 function renderPriorSection(prior,question){return `<section class="lesson-section"><h3><span class="num">۴</span>پیش‌نیازها و ارزشیابی تشخیصی</h3><p><b>پیش‌نیازها:</b> <span contenteditable="true">${esc(prior)}</span></p><p><b>پرسش تشخیصی:</b> <span contenteditable="true">${esc(question)}</span></p></section>`;}
 function renderMethodSection(m){return `<section class="lesson-section"><h3><span class="num">۵</span>روش‌های تدریس</h3>${editable('p',m+'؛ با تأکید بر مشارکت فعال، بازخورد سازنده.')}</section>`;}
-function renderToolsSection(t){return `<section class="lesson-section"><h3><span class="num">۶</span>ابزار و رسانه‌ها</h3>${editable('p',t+'.')}</section>`;}
+function renderActivityCell(value){
+  const marker = ' فعالیت کارگاه خلاقیت: ';
+  const text = String(value || '');
+  const at = text.indexOf(marker);
+
+  if(at < 0) return esc(text);
+
+  const base = text.slice(0, at).trim();
+  const activity = text.slice(at + marker.length).trim();
+
+  let formatted = esc(activity);
+
+  formatted = formatted
+    .replace(/\n/g, '<br>')
+    .replace(/(موضوع:|هدف یادگیری:|وسایل:|شرح فعالیت|مراحل اجرا|ارزشیابی|پرسش پایانی)/g,
+      '<br><strong>$1</strong>')
+    .replace(/(ایجاد انگیزه|کاوش و گفت‌وگوی گروهی|اجرای فعالیت|ارائه نتیجه کار گروه‌ها|جمع‌بندی و مرور آموخته‌ها)/g,
+      '<br>• <strong>$1</strong>');
+
+  return esc(base) +
+    `<div style="margin-top:12px;padding:12px;background:#f0f7ff;border:1px solid #b9d3ef;border-radius:12px;line-height:2.2">
+      <div style="color:#173b68;font-weight:900;margin-bottom:6px">🎨 فعالیت کارگاه خلاقیت</div>
+      ${formatted}
+    </div>`;
+}
+  function renderToolsSection(t){return `<section class="lesson-section"><h3><span class="num">۶</span>ابزار و رسانه‌ها</h3>${editable('p',t+'.')}</section>`;}
 function renderTimingSection(d,p,session){
   const rows=p.rows.map(r=>r.slice());
   if(session&&session.index>1)rows[0][3]='مرور جلسه قبل و بررسی تکلیف؛ '+rows[0][3];
