@@ -585,6 +585,17 @@ function makePlan(d){
     ['۴','جمع‌بندی و تثبیت',t[3],`با نقشه مفهومی/خلاصه سه‌نکته‌ای، نکات اصلی «${topic}» مرور می‌شود.`,'بازگویی نکته کلیدی و رفع سوءبرداشت'],
     ['۵','ارزشیابی تکوینی و تکلیف',t[4],`پاسخ فردی به پرسش پایانی: ${c.assessment}. تکلیف: یک نمونه از «${topic}» در محیط پیدا و توضیح دهید.`,'برگه خروج/پرسش پایانی؛ بررسی تکلیف جلسه بعد']
   ];
+    try {
+    const savedActivity = JSON.parse(
+      localStorage.getItem('andisha_pending_activity') || 'null'
+    );
+
+    if (savedActivity && savedActivity.text) {
+      rows[2][3] += ' فعالیت کارگاه خلاقیت: ' + savedActivity.text;
+    }
+  } catch (error) {
+    console.warn('Workshop activity could not be loaded.');
+  }
   return {goal,specifics,behaviors,c,rows};
 }
 
