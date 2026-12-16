@@ -211,6 +211,7 @@ body.dark .timer-actions button{background:#1e2a3c;border-color:#2a3a50;color:#a
   .bloom-select{display:none!important}
 }
 </style>
+<script src="https://developer.eitaa.com/eitaa-web-app.js"></script>
 </head>
 <body>
 
@@ -242,6 +243,12 @@ body.dark .timer-actions button{background:#1e2a3c;border-color:#2a3a50;color:#a
     <div class="creator-badge" id="creatorBadge">طراحی و توسعه: زهرا صفری پور</div>
   </div>
 </header>
+
+<section id="eitaaAuthPanel" dir="rtl" aria-live="polite" style="max-width:1120px;width:92%;margin:14px auto 0;padding:12px 16px;border:1px solid #dce6f2;border-radius:14px;background:#fff;color:#20304b;font:14px/1.9 Vazirmatn,Tahoma,sans-serif;box-shadow:0 5px 18px rgba(24,54,96,.06)">
+  <strong>ورود امن ایتا</strong>
+  <span id="eitaaAuthStatus" style="margin-right:8px;color:#6d7c92">در حال بررسی محیط اجرا…</span>
+</section>
+
 
 <main>
 <div class="container">
@@ -1373,5 +1380,6 @@ if('serviceWorker' in navigator){
 }
 </script>
 <script src="./bridge.js?v=6"></script>
+<script src="./eitaa-auth.js?v=1"></script>
 </body>
 </html>
