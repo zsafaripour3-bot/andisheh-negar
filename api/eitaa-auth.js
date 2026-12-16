@@ -3,7 +3,8 @@ const crypto = require("crypto");
 
 const ALLOWED_ORIGINS = [
   "https://zsafaripour3-bot.github.io",
-  "https://andisheh-negar-a2jl6hjor-zsafaripour3-9640.vercel.app"
+  "https://andisheh-negar-a2jl6hjor-zsafaripour3-9640.vercel.app",
+  "https://andisheh-negar.vercel.app"
 ];
 
 function safeEqualHex(a, b) {
