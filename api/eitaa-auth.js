@@ -21,7 +21,7 @@ function safeEqualHex(a, b) {
 
 module.exports = async function handler(req, res) {
   const origin = req.headers.origin;
-
+console.log("EITAA_AUTH_ORIGIN:", origin || "(missing)");
   res.setHeader("Cache-Control", "no-store, max-age=0");
   res.setHeader("X-Content-Type-Options", "nosniff");
   res.setHeader("Vary", "Origin");
