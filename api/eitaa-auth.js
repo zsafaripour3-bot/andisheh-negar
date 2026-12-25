@@ -7,7 +7,6 @@ const ALLOWED_ORIGINS = [
   "https://andisheh-negar.vercel.app",
   "https://andisheh-negar-kx0bxjc8n-zsafaripour3-9640.vercel.app"
 ];
-"https://andisheh-negar-kx0bxjc8n-zsafaripour3-9640.vercel.app",
 
 function safeEqualHex(a, b) {
   if (typeof a !== "string" || typeof b !== "string") return false;
