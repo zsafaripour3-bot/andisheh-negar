@@ -1,27 +1,34 @@
+
 (function () {
   "use strict";
+
+  let attempts = 0;
+  const maxAttempts = 50;
 
   function setupEitaaBackButton() {
     const webApp = window.Eitaa && window.Eitaa.WebApp;
 
     if (!webApp || !webApp.BackButton) {
-      console.warn("Eitaa BackButton is not ready yet.");
       return false;
     }
 
+    if (typeof webApp.ready === "function") {
+      webApp.ready();
+    }
+
     const backButton = webApp.BackButton;
-    const path = window.location.pathname.toLowerCase();
+
+    const path = window.location.pathname
+      .toLowerCase()
+      .replace(/\/+$/, "");
 
     const isMainPage =
-      path.endsWith("/index.html") ||
-      path.endsWith("/") ||
-      path === "";
+      path === "" ||
+      path === "/" ||
+      path.endsWith("/index.html");
 
     function returnToMain() {
-      window.location.href = new URL(
-        "./index.html",
-        window.location.href
-      ).href;
+      window.location.href = "./index.html";
     }
 
     if (isMainPage) {
@@ -32,28 +39,36 @@
     }
 
     console.log("Eitaa BackButton initialized:", {
-      path,
-      isMainPage,
+      path: path,
+      isMainPage: isMainPage,
       visible: backButton.isVisible
     });
 
     return true;
   }
 
-  let attempts = 0;
-
   function waitForEitaa() {
     attempts++;
 
-    if (setupEitaaBackButton()) return;
+    if (setupEitaaBackButton()) {
+      return;
+    }
 
-    if (attempts < 30) {
+    if (attempts < maxAttempts) {
       setTimeout(waitForEitaa, 200);
+    } else {
+      console.warn(
+        "Eitaa WebApp SDK was not available."
+      );
     }
   }
 
   if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", waitForEitaa);
+    document.addEventListener(
+      "DOMContentLoaded",
+      waitForEitaa,
+      { once: true }
+    );
   } else {
     waitForEitaa();
   }
