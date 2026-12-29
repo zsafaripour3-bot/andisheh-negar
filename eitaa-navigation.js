@@ -4,166 +4,71 @@
 
   let webApp = null;
   let backButton = null;
-  let initialized = false;
   let clickRegistered = false;
 
-  const panel = document.createElement("div");
+  function isHomePage() {
+    const path = location.pathname;
+    return path.endsWith("/index.html") ||
+           path.endsWith("/") ||
+           path === "";
+  }
 
-  panel.style.cssText = [
-    "position:fixed",
-    "bottom:12px",
-    "left:10px",
-    "right:10px",
-    "z-index:999999",
-    "background:#173b68",
-    "color:white",
-    "padding:14px",
-    "border-radius:12px",
-    "font:13px Tahoma,sans-serif",
-    "direction:rtl",
-    "text-align:right",
-    "box-shadow:0 3px 15px #0005",
-    "max-height:45vh",
-    "overflow:auto"
-  ].join(";");
-
-  const heading = document.createElement("strong");
-  heading.textContent = "🔍 آزمایش دکمه بازگشت اندیشا";
-
-  const output = document.createElement("pre");
-  output.style.cssText =
-    "white-space:pre-wrap;line-height:2;font-family:Tahoma,sans-serif";
-
-  const refresh = document.createElement("button");
-  refresh.textContent = "به‌روزرسانی وضعیت";
-  refresh.style.cssText =
-    "padding:8px 12px;border:0;border-radius:7px;margin:5px;";
-
-  const close = document.createElement("button");
-  close.textContent = "بستن پنل";
-  close.style.cssText =
-    "padding:8px 12px;border:0;border-radius:7px;margin:5px;";
-
-  panel.append(heading, output, refresh, close);
-
-  function getVisibility() {
-    try {
-      return backButton
-        ? String(backButton.isVisible)
-        : "در دسترس نیست";
-    } catch (error) {
-      return "خطا در خواندن";
+  function goHome() {
+    if (!isHomePage()) {
+      location.replace("./index.html");
     }
   }
 
-  function showStatus(extra) {
-    output.textContent =
-      "صفحه: " + location.pathname + "\n" +
-      "SDK: " + (webApp ? "شناسایی شد" : "شناسایی نشد") + "\n" +
-      "نسخه SDK: " +
-      (webApp && webApp.version
-        ? webApp.version
-        : "نامشخص") + "\n" +
-      "BackButton: " +
-      (backButton ? "موجود" : "موجود نیست") + "\n" +
-      "ready(): " + (webApp ? "اجرا شد" : "اجرا نشده") + "\n" +
-      "show(): " +
-      (initialized ? "اجرا شد" : "اجرا نشده") + "\n" +
-      "onClick(): " +
-      (clickRegistered ? "ثبت شد" : "ثبت نشده") + "\n" +
-      "isVisible: " + getVisibility() + "\n" +
-      (extra || "");
-  }
-
-  function setup() {
+  function setupNavigation() {
     webApp = window.Eitaa && window.Eitaa.WebApp;
 
-    if (!webApp) {
-      showStatus("منتظر بارگذاری SDK هستیم...");
-      return false;
-    }
+    if (!webApp) return false;
 
     try {
       if (typeof webApp.ready === "function") {
         webApp.ready();
       }
-    } catch (error) {
-      showStatus("خطای ready(): " + error.message);
-    }
 
-    backButton = webApp.BackButton;
+      backButton = webApp.BackButton;
 
-    if (!backButton) {
-      showStatus("شیء BackButton پیدا نشد.");
-      return false;
-    }
+      if (!backButton) return false;
 
-    if (
-      typeof backButton.show !== "function" ||
-      typeof backButton.hide !== "function" ||
-      typeof backButton.onClick !== "function"
-    ) {
-      showStatus("متدهای موردنیاز BackButton کامل نیستند.");
-      return false;
-    }
+      if (!clickRegistered &&
+          typeof backButton.onClick === "function") {
 
-    if (!clickRegistered) {
-      try {
         backButton.onClick(function () {
-          showStatus("رویداد کلیک بازگشت اجرا شد.");
-
-          setTimeout(function () {
-            location.href = "./index.html";
-          }, 800);
+          goHome();
         });
 
         clickRegistered = true;
-      } catch (error) {
-        showStatus("خطای ثبت onClick: " + error.message);
       }
-    }
 
-    try {
-      backButton.show();
-      initialized = true;
-      showStatus("دستور show اجرا شد.");
+      if (isHomePage()) {
+        if (typeof backButton.hide === "function") {
+          backButton.hide();
+        }
+      } else {
+        if (typeof backButton.show === "function") {
+          backButton.show();
+        }
+      }
+
+      return true;
+
     } catch (error) {
-      showStatus("خطای show(): " + error.message);
+      console.error("Eitaa navigation:", error);
+      return false;
     }
-
-    setTimeout(function () {
-      showStatus("بررسی مجدد پس از نیم ثانیه.");
-    }, 500);
-
-    setTimeout(function () {
-      showStatus("بررسی مجدد پس از یک‌ونیم ثانیه.");
-    }, 1500);
-
-    return true;
   }
 
-  refresh.addEventListener("click", function () {
-    showStatus("وضعیت دستی به‌روزرسانی شد.");
-  });
-
-  close.addEventListener("click", function () {
-    panel.remove();
-  });
-
   function start() {
-    document.body.appendChild(panel);
-
     let attempts = 0;
 
     const timer = setInterval(function () {
       attempts++;
 
-      if (setup() || attempts >= 30) {
+      if (setupNavigation() || attempts >= 30) {
         clearInterval(timer);
-
-        if (!webApp) {
-          showStatus("پس از ۶ ثانیه SDK شناسایی نشد.");
-        }
       }
     }, 200);
   }
